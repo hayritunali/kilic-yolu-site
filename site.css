@@ -71,3 +71,21 @@ a:focus-visible{outline:2px solid var(--altin);outline-offset:3px;border-radius:
 .metin .destek-sonuc[data-tur="hata"]{border-color:#e0876c;color:var(--yazi)}
 .kopya{padding:0;border:0;background:none;color:var(--altin);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .kopya:focus-visible{outline:2px solid var(--altin);outline-offset:3px;border-radius:4px}
+
+/* basın sayfası: künye ve indirilebilir görseller */
+.kunye{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 18px;margin:14px 0 0;border-top:1px solid var(--cizgi)}
+.kunye dt,.kunye dd{margin:0;padding:11px 0;border-bottom:1px solid var(--cizgi)}
+.kunye dt{font-weight:600;color:#fff3d6}
+.kunye dd{color:#d9cfb6}
+.basin-izgara{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 0;padding:0!important;list-style:none}
+.basin-izgara li{margin:0}
+.basin-izgara a{display:block;color:var(--yazi);text-decoration:none}
+.basin-resim{display:grid;place-items:center;aspect-ratio:1;padding:0;border-radius:12px;overflow:hidden;background:#17120b;box-shadow:0 0 0 1px var(--cizgi)}
+.basin-resim img{display:block;width:100%;height:100%;object-fit:cover}
+.basin-resim.koyu,.basin-resim.acik{padding:14px}
+.basin-resim.koyu img,.basin-resim.acik img{height:auto;object-fit:contain}
+.basin-resim.acik{background:#efe6d2}
+.basin-izgara b{display:block;margin-top:9px;font-weight:600;font-size:16.5px;line-height:1.3;color:#fff3d6}
+.basin-izgara small{display:block;margin-top:2px;color:var(--soluk);font-size:14.5px}
+.basin-izgara a:focus-visible{outline:2px solid var(--altin);outline-offset:4px;border-radius:12px}
+@media (min-width:700px){.basin-izgara{grid-template-columns:repeat(3,minmax(0,1fr))}}
