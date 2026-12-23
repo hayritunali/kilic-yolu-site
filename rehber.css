@@ -1,0 +1,80 @@
+/* Kılıç Yolu sitesi: başlangıç rehberi sayfasının biçimi (rehber.html). Ortak biçim site.css'te.
+   Aslı oyun deposunda site/ klasöründedir; "Hangi seviyede ne açılır" listesi oyunun AC tablosundan üretilir (tools/site_uret.py). */
+.rehber main{overflow-x:clip}
+.r-kapak{position:relative;display:flex;flex-direction:column;min-height:min(78vh,620px);isolation:isolate}
+.r-kapak-resim{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.r-kapak::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,11,7,.72) 0,rgba(14,11,7,.12) 26%,rgba(14,11,7,.3) 52%,#0e0b07 96%)}
+.r-kapak .ust{width:100%}
+.r-kapak-yazi{width:100%;margin-top:auto;padding-bottom:10px}
+.r-kapak h1{margin:0;max-width:12ch;font:400 clamp(44px,13vw,84px)/.98 "Alfa Slab One",Rockwell,Georgia,serif;letter-spacing:.01em;color:var(--altin);text-shadow:0 2px 0 #3a2606,0 10px 30px rgba(0,0,0,.6)}
+.r-kapak p{margin:16px 0 0;max-width:30rem;font-size:19px;line-height:1.45;color:#efe6d2;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+
+.r-bolum{margin-top:clamp(56px,11vw,104px)}
+.r-bolum h2,.r-son h2{margin:0;font:400 clamp(28px,7.4vw,44px)/1.08 "Alfa Slab One",Rockwell,Georgia,serif;letter-spacing:.01em;color:#fff3d6}
+.r-giris{margin:12px 0 0;max-width:36rem;color:var(--soluk);font-size:17.5px}
+
+/* ilk adımlar: gerçek bir sıra, o yüzden numaralı */
+.adimlar{display:grid;gap:clamp(34px,7vw,56px);margin:28px 0 0;padding:0;list-style:none;counter-reset:adim}
+.adimlar>li{counter-increment:adim;display:grid;gap:18px}
+.adim-yazi{position:relative;padding-left:64px}
+.adim-yazi::before{content:counter(adim);position:absolute;left:0;top:-6px;width:48px;font:400 54px/1 "Alfa Slab One",Rockwell,Georgia,serif;color:transparent;-webkit-text-stroke:1.5px var(--altin);text-align:center}
+.adim-yazi h3{margin:0;font:600 26px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em;color:var(--altin)}
+.adim-yazi p{margin:8px 0 0;max-width:34rem;color:#ded4bb}
+.adim-resim{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:50% 38%;border-radius:14px;box-shadow:0 0 0 1px var(--cizgi),0 24px 48px -28px #000}
+.adim-cift{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adim-cift figure{position:relative;margin:0}
+.adim-cift img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;box-shadow:0 0 0 1px var(--cizgi)}
+.adim-cift figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;border-radius:0 0 14px 14px;background:linear-gradient(180deg,transparent,rgba(10,8,5,.92));font:400 22px/1 "Alfa Slab One",Rockwell,Georgia,serif;color:var(--altin)}
+
+/* seviye merdiveni: solda altın çizgi, üstünde seviye madalyonları */
+.merdiven{position:relative;display:grid;margin:26px 0 0;padding:0;list-style:none}
+.merdiven::before{content:"";position:absolute;left:25px;top:26px;bottom:26px;width:2px;background:linear-gradient(180deg,var(--altin),rgba(246,207,106,.18))}
+.merdiven li{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start;padding:14px 0}
+.merdiven .sv{position:relative;display:grid;place-items:center;width:52px;height:52px;border:2px solid var(--altin);border-radius:50%;background:#15100a;font:600 21px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--altin);box-shadow:0 0 0 5px var(--zemin)}
+.merdiven .sv small{position:absolute;top:7px;font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--soluk)}
+.merdiven .sv small+*{margin-top:9px}
+.merdiven li.ayni .sv{width:14px;height:14px;margin:12px 19px 0;border-width:2px;background:var(--altin);box-shadow:0 0 0 5px var(--zemin)}
+.merdiven li.ust-asama .sv{border-color:#fff3c9;color:#fff3c9;font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400;font-size:17px}
+.merdiven .asama-ad{display:inline-block;margin-left:8px;padding:3px 8px;border:1px solid rgba(246,207,106,.55);border-radius:6px;font:600 13px/1 "Barlow","Segoe UI",Arial,sans-serif;font-style:normal;color:var(--altin);vertical-align:3px}
+.merdiven b{display:block;margin-top:3px;font:600 23px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em;color:#fff3d6}
+.merdiven p{margin:5px 0 0;max-width:36rem;color:var(--soluk);font-size:16.5px;line-height:1.45}
+.merdiven .yakin{display:inline-block;margin-left:8px;padding:3px 8px;border:1px solid rgba(143,208,247,.6);border-radius:6px;font:600 13px/1 "Barlow","Segoe UI",Arial,sans-serif;font-style:normal;color:var(--kapi);vertical-align:3px}
+.merdiven-devam{margin-top:4px}
+.merdiven-devam>summary{display:inline-flex;align-items:center;gap:12px;min-height:50px;margin-left:0;padding:0 20px;border:1px solid rgba(246,207,106,.55);border-radius:10px;cursor:pointer;list-style:none;font-weight:600;font-size:17.5px;color:var(--altin)}
+.merdiven-devam>summary::-webkit-details-marker{display:none}
+.merdiven-devam>summary::after{content:"";width:9px;height:9px;margin-bottom:4px;border-right:2px solid var(--altin);border-bottom:2px solid var(--altin);transform:rotate(45deg)}
+.merdiven-devam[open]>summary::after{margin-bottom:-4px;transform:rotate(-135deg)}
+.merdiven-devam>summary:focus-visible{outline:2px solid var(--altin);outline-offset:3px}
+.merdiven-devam .merdiven{margin-top:8px}
+
+/* üç aşama: genişlikler seviye sayılarıyla orantılı */
+.asamalar{display:flex;gap:6px;margin:26px 0 0;padding:0;list-style:none}
+.asamalar li{flex:1 1 0;min-width:0;padding:16px 12px 14px;background:linear-gradient(180deg,#2a1e0c,#17120b);border-top:3px solid var(--altin);border-radius:0 0 10px 10px}
+.asamalar li:nth-child(2){border-top-color:#f8d77c;background:linear-gradient(180deg,#35260e,#17120b)}
+.asamalar li:nth-child(3){border-top-color:#fff3c9;background:linear-gradient(180deg,#43300f,#17120b)}
+.asamalar b{display:block;font:600 clamp(16px,4.3vw,22px)/1.1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em;color:#fff3d6;overflow-wrap:anywhere}
+.asamalar span{display:block;margin-top:6px;font:400 clamp(17px,4.6vw,24px)/1 "Alfa Slab One",Rockwell,Georgia,serif;color:var(--altin);white-space:nowrap}
+
+/* ipuçları */
+.ipuclari{display:grid;margin:22px 0 0;padding:0;list-style:none}
+.ipuclari li{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--cizgi)}
+.ipuclari li:first-child{border-top:1px solid var(--cizgi)}
+.ipuclari img{flex:none;width:64px;height:64px;border-radius:12px;box-shadow:0 0 0 1px rgba(246,207,106,.45)}
+.ipuclari b{display:block;font:600 22px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em;color:#fff3d6}
+.ipuclari span{display:block;margin-top:4px;color:var(--soluk);font-size:16.5px;line-height:1.45}
+
+/* son çağrı */
+.r-son{margin-top:clamp(56px,11vw,104px);padding-block:clamp(40px,8vw,64px);border-block:1px solid rgba(246,207,106,.3);background:radial-gradient(120% 140% at 50% 0,#22190c 0,#15100a 55%,#110d08 100%)}
+.r-son p{margin:12px 0 0;max-width:32rem;color:#d9cfb6;font-size:18px}
+.r-son-dugme{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.r-son+.taban{margin-top:0}
+
+@media (min-width:860px){
+  .r-kapak{min-height:560px}
+  .r-kapak-resim{object-position:50% 22%}
+  .adimlar>li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:48px}
+  .adimlar>li:nth-child(even) .adim-yazi{order:2}
+  .adimlar>li:nth-child(n+4){grid-template-columns:minmax(0,38rem)}
+  .ipuclari{grid-template-columns:repeat(3,1fr);gap:0 28px}
+  .ipuclari li,.ipuclari li:first-child{border-top:1px solid var(--cizgi);align-items:flex-start}
+}
