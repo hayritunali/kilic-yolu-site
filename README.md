@@ -1,9 +1,5 @@
 # Kılıç Yolu
 
-Kılıç Yolu mobil oyununun web sitesi: ana sayfa, gizlilik politikası ve kullanım koşulları.
+Kılıç Yolu mobil oyununun web sitesi: https://kilicyolu.com (Türkçe) ve https://kilicyolu.com/en/ (English).
 
-- Ana sayfa: `index.html`
-- Gizlilik politikası: `gizlilik.html`
-- Kullanım koşulları: `kosullar.html`
-
-İletişim: kilicyoludestek@gmail.com
+Bu depodaki dosyalar üretilir; elle düzenlenmez. İletişim: destek@kilicyolu.com

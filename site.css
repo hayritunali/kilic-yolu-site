@@ -1,4 +1,6 @@
-/* Kılıç Yolu sitesi: bütün sayfaların ortak biçimi. Ana sayfanın kendi biçimi ana.css'te. Dış kaynak yok (yazı tipleri ve resimler bu klasörde; yazı tipi lisansı fonts/LISANS.txt). */
+/* Kılıç Yolu sitesi: bütün sayfaların ortak biçimi (renkler, yazı tipleri, üst şerit, dil seçimi, metin sayfaları, düğme, taban).
+   Ana sayfanın kendi biçimi ana.css'te. Dış kaynak yok: yazı tipleri ve resimler bu klasörde; yazı tipi lisansı fonts/LISANS.txt.
+   Bu dosyanın aslı oyun deposunda site/ klasöründedir; site tools/site_uret.py ile üretilir. */
 @font-face{font-family:"Alfa Slab One";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/alfa-slab-one-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Alfa Slab One";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/alfa-slab-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-display:swap;font-weight:600;src:url(fonts/barlow-condensed-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -7,43 +9,43 @@
 @font-face{font-family:"Barlow";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Barlow";font-style:normal;font-display:swap;font-weight:600;src:url(fonts/barlow-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Barlow";font-style:normal;font-display:swap;font-weight:600;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{--kapi:#8fd0f7;--zemin:#0e0b07;--kat:#17120b;--yazi:#efe6d2;--soluk:#b3a78c;--cizgi:rgba(246,207,106,.2);--altin:#f6cf6a;--koyu-altin:#d9a233}
+:root{--zemin:#0e0b07;--kat:#17120b;--yazi:#efe6d2;--soluk:#b3a78c;--cizgi:rgba(246,207,106,.2);--altin:#f6cf6a;--koyu-altin:#d9a233;--kapi:#8fd0f7}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--zemin);color:var(--yazi);font:400 17.5px/1.6 "Barlow","Segoe UI",Roboto,Arial,sans-serif}
 a{color:var(--altin);text-underline-offset:3px}
 a:focus-visible{outline:2px solid var(--altin);outline-offset:3px;border-radius:4px}
-.etiket{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
-/* üst şerit (alt sayfalarda) */
-.ust{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:46rem;margin:0 auto;padding:18px 20px}
-.ust .ad{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-size:22px;color:var(--altin);text-decoration:none;letter-spacing:.02em}
-.ust nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
-.ust nav a{color:var(--soluk);text-decoration:none}
-.ust nav a[aria-current]{color:var(--altin)}
-/* ana sayfa */
-.kapak{position:relative;min-height:min(92vh,820px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:28px 20px 44px;text-align:center;overflow:hidden;background:#0b0805}
-.kapak::before{content:"";position:absolute;inset:0;background:url(kapak.jpg) center 34%/cover no-repeat}
-.kapak::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,6,3,.55) 0%,rgba(8,6,3,0) 26%,rgba(8,6,3,0) 46%,rgba(14,11,7,.88) 78%,var(--zemin) 100%)}
-.kapak>*{position:relative;z-index:1}
-.kapak h1{margin:0;font:400 clamp(46px,13vw,84px)/1 "Alfa Slab One",Rockwell,Georgia,serif;letter-spacing:.03em;color:var(--altin);text-shadow:0 2px 0 #5a3c10,0 0 30px rgba(0,0,0,.9),0 10px 26px rgba(0,0,0,.85)}
-.kapak h1::after{content:"";display:block;width:130px;height:2px;margin:16px auto 0;background:linear-gradient(90deg,transparent,#e3b04b,transparent)}
-.kapak .soz{max-width:30rem;margin:18px 0 0;font-size:clamp(18px,4.6vw,21px);line-height:1.45;color:#f3ead6;text-shadow:0 1px 4px #000}
-.durum{display:inline-block;margin-top:20px;padding:8px 16px;border:1px solid rgba(246,207,106,.4);border-radius:99px;background:rgba(16,12,7,.62);color:#f6e3b0;font-size:15px}
-.govde{max-width:46rem;margin:0 auto;padding:8px 20px 56px}
-.govde h2{margin:44px 0 10px;font:400 26px/1.2 "Alfa Slab One",Rockwell,Georgia,serif;color:var(--altin);letter-spacing:.02em}
-.izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
-.izgara li{padding:16px 18px;border:1px solid var(--cizgi);border-radius:14px;background:linear-gradient(180deg,#1b150c,var(--kat))}
-.izgara b{display:block;margin-bottom:4px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:19px;letter-spacing:.06em;text-transform:uppercase;color:#fff3d6}
-.izgara span{color:var(--soluk);font-size:16.5px;line-height:1.5}
-/* metin sayfaları */
+.sinir{max-width:68rem;margin-inline:auto;padding-inline:20px}
+
+/* üst şerit: ad ve dil seçimi (bütün sayfalarda) */
+.ust{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:68rem;margin:0 auto;padding:14px 20px}
+.ust-ad{font:400 20px/1 "Alfa Slab One",Rockwell,Georgia,serif;color:var(--altin);text-decoration:none;letter-spacing:.02em}
+.dil-sec{display:flex;padding:3px;border:1px solid rgba(246,207,106,.38);border-radius:10px;background:rgba(14,11,7,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dil-sec a{min-width:44px;padding:8px 12px;border-radius:7px;color:var(--yazi);font-weight:600;font-size:15.5px;line-height:1;text-align:center;text-decoration:none}
+.dil-sec a[aria-current]{background:linear-gradient(180deg,#f8d77c,#d9a233);color:#221605}
+
+/* düğme */
+.dugme{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:1px solid #f9dd8f;border-radius:10px;background:linear-gradient(180deg,#f8d77c,#d9a233);color:#221605;font:600 18px/1 "Barlow","Segoe UI",Arial,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 1px 0 #fff3c9 inset,0 10px 24px -10px rgba(217,162,51,.7)}
+.dugme:active{transform:translateY(1px)}
+.dugme:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.dugme[disabled]{opacity:.6;cursor:default}
+.dugme-ikinci{border-color:rgba(246,207,106,.55);background:rgba(14,11,7,.55);color:var(--altin);box-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* metin sayfaları: gizlilik, koşullar, hesap silme */
 .metin{max-width:46rem;margin:0 auto;padding:10px 20px 64px}
 .metin h1{margin:18px 0 4px;font:400 clamp(30px,7.5vw,40px)/1.15 "Alfa Slab One",Rockwell,Georgia,serif;color:var(--altin);letter-spacing:.02em}
-.metin h2{margin:34px 0 6px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:21px;letter-spacing:.08em;text-transform:uppercase;color:#fff3d6}
-.metin p,.metin li{margin:.55rem 0}.metin ul{padding-left:1.25rem}
+.metin h2{margin:34px 0 6px;font:600 23px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.02em;color:#fff3d6}
+.metin p,.metin li{margin:.55rem 0}.metin ul,.metin ol{padding-left:1.25rem}
+.metin .dugme{margin:6px 0 4px}
 .soluk{color:var(--soluk);font-size:16px}
-.dil{display:flex;gap:14px;font-size:15px;margin-top:6px}
-hr{border:0;border-top:1px solid var(--cizgi);margin:52px 0}
-.alt{border-top:1px solid var(--cizgi);background:#0a0805}
-.alt div{max-width:46rem;margin:0 auto;padding:22px 20px 34px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:var(--soluk)}
-.alt a{color:var(--yazi)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* taban */
+.taban{margin-top:clamp(64px,12vw,112px);border-top:1px solid var(--cizgi);background:#0a0805}
+.taban .sinir{display:grid;gap:18px;padding-block:34px 44px}
+.taban-ad{font:400 24px/1 "Alfa Slab One",Rockwell,Georgia,serif;color:var(--altin);text-decoration:none;letter-spacing:.02em}
+.taban ul{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0;padding:0;list-style:none;font-size:16px}
+.taban-sosyal a{font-weight:600;color:var(--yazi)}
+.taban-bag a{color:var(--soluk)}
+.taban-not{margin:6px 0 0;color:#8d8370;font-size:15px}
+.metin+.taban{margin-top:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

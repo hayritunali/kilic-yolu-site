@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var h=location.hash,o='en',a='en/';if(h==='#'+o){location.replace(a);return}if(localStorage.getItem('ky_dil')===o)location.replace(a+location.search+h)}catch(e){}})()</script>
 <title>Kılıç Yolu: yirmi harita, her kapıda bir Bekçi</title>
 <meta name="description" content="Kılıç Yolu, tek elle oynanan ve karakterin kendi dövüştüğü bir aksiyon rol yapma oyunu. Yirmi harita, her kapıda bir Bekçi. Android için geliştiriliyor; ön kayıt açık.">
 <meta name="theme-color" content="#0e0b07">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="gorsel/simge-site.png">
 <link rel="canonical" href="https://kilicyolu.com/">
+<link rel="alternate" hreflang="tr" href="https://kilicyolu.com/">
+<link rel="alternate" hreflang="en" href="https://kilicyolu.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://kilicyolu.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kılıç Yolu">
 <meta property="og:title" content="Kılıç Yolu">
@@ -27,13 +31,10 @@
 <body class="ana">
 
 <header class="kapak">
-  <nav class="ustbar" aria-label="Site">
-    <a class="ustbar-ad" href="./" aria-current="page">Kılıç Yolu</a>
-    <span class="ustbar-sag">
-      <a href="en/" lang="en" hreflang="en">English</a>
-      <a class="ustbar-giris" href="giris.html">Giriş yap</a>
-    </span>
-  </nav>
+<nav class="ust" aria-label="Site">
+  <a class="ust-ad" href="./" aria-current="page">Kılıç Yolu</a>
+  <div class="dil-sec" role="group" aria-label="Dil"><a href="./" lang="tr" hreflang="tr" data-dil="tr" aria-current="true">Türkçe</a><a href="en/" lang="en" hreflang="en" data-dil="en">English</a></div>
+</nav>
   <div class="kapak-ic">
     <h1>Kılıç Yolu</h1>
     <p class="kapak-soz">Yirmi harita, her kapıda bir Bekçi. Karakterin sen yokken de savaşır.</p>
@@ -49,7 +50,7 @@
 
 <section class="yol" id="yol" aria-labelledby="yol-baslik">
   <div class="sinir">
-    <h2 id="yol-baslik">Şehir Merkezi'nden Ebedi Taht'a</h2>
+    <h2 id="yol-baslik">Şehir Merkezi&#x27;nden Ebedi Taht&#x27;a</h2>
     <p class="giris">Haritalar kapılarla birbirine bağlı. Her kapıyı bir Bekçi tutar; onu yenen sıradaki haritaya geçer.</p>
   </div>
   <div class="yol-serit" tabindex="0" aria-label="Yirmi harita, sırayla">
@@ -104,7 +105,7 @@
 <section class="oyun sinir" aria-labelledby="oyun-baslik">
   <h2 id="oyun-baslik">Yolda seni bekleyenler</h2>
   <ul class="ozellik">
-    <li><img src="gorsel/simge-boss.jpg" alt="" width="168" height="168" loading="lazy"><div><b>Boss dövüşleri</b><span>Dünya Boss'ları, Kişisel Boss ve kat kat yükselen zindanlar.</span></div></li>
+    <li><img src="gorsel/simge-boss.jpg" alt="" width="168" height="168" loading="lazy"><div><b>Boss dövüşleri</b><span>Dünya Boss&#x27;ları, Kişisel Boss ve kat kat yükselen zindanlar.</span></div></li>
     <li><img src="gorsel/simge-afk.jpg" alt="" width="168" height="168" loading="lazy"><div><b>Sen yokken ganimet</b><span>AFK süren varken oyun kapalıyken de altın, tecrübe ve eşya birikir.</span></div></li>
     <li><img src="gorsel/simge-demirci.jpg" alt="" width="168" height="168" loading="lazy"><div><b>Demirci</b><span>Eşyalarını güçlendir, mücevher işle ve tak.</span></div></li>
     <li><img src="gorsel/simge-arena.jpg" alt="" width="168" height="168" loading="lazy"><div><b>Arena</b><span>Diğer oyuncularla dövüş, puan topla, Arena mağazasında harca.</span></div></li>
@@ -117,22 +118,25 @@
   <div class="sinir onkayit-ic">
     <div>
       <h2 id="onkayit-baslik">Çıkış günü haberin olsun</h2>
-      <p>E-postanı bırak. Oyun Google Play'e çıktığı gün haber veririz; ilk girişinde ön kayıt hediyen posta kutunda seni bekler.</p>
+      <p>E-postanı bırak. Oyun Google Play&#x27;e çıktığı gün haber veririz; ilk girişinde ön kayıt hediyen posta kutunda seni bekler.</p>
     </div>
-    <form class="onkayit-form" novalidate>
+    <form class="onkayit-form" novalidate data-dil="tr" data-tamam="Ön kaydın alındı. Çıkış günü sana yazacağız." data-gecersiz="Bu e-posta adresi geçerli görünmüyor. Kontrol edip yeniden dene." data-cok="Bu bağlantıdan bugün çok fazla deneme yapıldı. Yarın yeniden dene." data-ag="Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene." data-gonder="Gönderiliyor">
       <label for="onkayit-eposta">E-posta adresin</label>
       <div class="onkayit-satir">
-        <input id="onkayit-eposta" name="eposta" type="email" inputmode="email" autocomplete="email" placeholder="ad@ornek.com" required>
+        <input id="onkayit-eposta" name="eposta" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="ad@ornek.com" required>
         <button class="dugme" type="submit">Ön kayıt ol</button>
       </div>
-      <p class="onkayit-not" role="status">Adresini yalnızca çıkış haberi ve hediyen için kullanırız. İstediğin an sildirebilirsin.</p>
+      <div class="onkayit-tuzak" aria-hidden="true"><label>Web <input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <p class="onkayit-sonuc" role="status" aria-live="polite" hidden></p>
+      <p class="onkayit-not">Adresini yalnızca çıkış haberi ve hediyen için kullanırız. İstediğin an sildirebilirsin. <a href="gizlilik.html">Gizlilik Politikası</a></p>
     </form>
   </div>
 </section>
 
 <section class="duyuru sinir" aria-labelledby="duyuru-baslik">
   <h2 id="duyuru-baslik">Son duyurular</h2>
-  <ul>
+  <p class="duyuru-surum">Oyunun güncel sürümü: <b data-surum>0.369</b></p>
+  <ul data-duyuru="tr">
       <li><time>20 Aralık 2026</time><h3>Karakter ekranı ve 3 karakter</h3><p>BAŞLA&#x27;dan sonra artık karakter ekranı geliyor: karakterin bulunduğu haritanın önünde durur, BAŞLAT ile oyuna girersin. Sağdaki boş yuvalara dokunup aynı hesapta toplam 3…</p></li>
       <li><time>20 Aralık 2026</time><h3>Telefon bildirimleri</h3><p>Yeni uygulama sürümüyle bildirimler geldi: AFK süren dolunca, günlük hakların yenilenince, akşam Akın Saati ve cumartesi Boss Yarışı başlayınca telefonuna haber verilir…</p></li>
       <li><time>20 Aralık 2026</time><h3>Hafta sonu Boss Yarışı</h3><p>Her cumartesi ve pazar Boss&#x27;lara verdiğin hasar toplanır, sunucuda sıralanır. Diğer &gt; Etkinlik &gt; Boss Yarışı ekranında sıranı görürsün. Yarış pazar gece yarısı biter…</p></li>
@@ -158,38 +162,6 @@
     <p class="taban-not">© 2026 Kılıç Yolu</p>
   </div>
 </footer>
-
-<script>
-(function () {
-  var serit = document.querySelector('.yol-serit');
-  if (!serit) return;
-  var cubuk = document.querySelector('.yol-cubuk i');
-  var sayi = document.querySelector('.yol-sayi b');
-  var kartlar = serit.querySelectorAll('.kapi');
-  var bekle = false;
-  function guncelle() {
-    bekle = false;
-    var enfazla = serit.scrollWidth - serit.clientWidth;
-    var oran = enfazla > 0 ? serit.scrollLeft / enfazla : 0;
-    cubuk.style.transform = 'scaleX(' + Math.max(0.05, oran).toFixed(3) + ')';
-    var orta = serit.scrollLeft + serit.clientWidth / 2, en = 0, yakin = 1e9;
-    for (var i = 0; i < kartlar.length; i++) {
-      var m = Math.abs(kartlar[i].offsetLeft + kartlar[i].offsetWidth / 2 - orta);
-      if (m < yakin) { yakin = m; en = i; }
-    }
-    if (oran > 0.995) en = kartlar.length - 1;
-    if (oran < 0.005) en = 0;
-    sayi.textContent = en + 1;
-  }
-  serit.addEventListener('scroll', function () { if (!bekle) { bekle = true; requestAnimationFrame(guncelle); } }, { passive: true });
-  var dugmeler = document.querySelectorAll('.yol-ok button');
-  for (var d = 0; d < dugmeler.length; d++) {
-    dugmeler[d].addEventListener('click', function () {
-      serit.scrollBy({ left: Number(this.getAttribute('data-yon')) * serit.clientWidth * 0.8, behavior: 'smooth' });
-    });
-  }
-  guncelle();
-})();
-</script>
+<script src="site.js" defer></script>
 </body>
 </html>
