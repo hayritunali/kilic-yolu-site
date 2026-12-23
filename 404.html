@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<base href="/">
+<script>(function(){var d=null;try{d=localStorage.getItem('ky_dil')}catch(e){}if(d!=='tr'&&d!=='en')d=/^\/en(\/|$)/.test(location.pathname)?'en':'tr';if(d==='en'){document.documentElement.lang='en';document.documentElement.className='dil-en';document.title='Page not found | Kılıç Yolu'}})()</script>
+<title>Sayfa bulunamadı | Kılıç Yolu</title>
+<meta name="theme-color" content="#0e0b07">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="site.css">
+<style>
+/* 404: yanlış adrese gelen ziyaretçi. Tek dosya iki dili taşır; dil, saklanan seçime ya da adresin /en/ ile başlamasına göre seçilir.
+   Bu sayfa her adreste gösterilebildiği için bağlantılar <base href="/"> ile kökten çözülür. */
+[lang="en"][data-blok],.dil-en [lang="tr"][data-blok]{display:none}
+.dil-en [lang="en"][data-blok]{display:block}
+.yok{display:grid;justify-items:center;gap:0;max-width:34rem;margin:0 auto;padding:8px 20px 72px;text-align:center}
+.yok-kapi{position:relative;width:min(62vw,250px);aspect-ratio:4/6;margin-top:10px;border-radius:999px 999px 14px 14px;overflow:hidden;box-shadow:0 0 0 1px var(--cizgi),0 0 0 7px #17120b,0 0 0 8px rgba(246,207,106,.35),0 40px 70px -40px #000}
+.yok-kapi img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.55) brightness(.5)}
+.yok-kapi span{position:absolute;inset:0;display:grid;place-items:center;padding-top:18%;font:400 clamp(64px,22vw,96px)/1 "Alfa Slab One",Rockwell,Georgia,serif;color:transparent;-webkit-text-stroke:2px var(--altin)}
+.yok h1{margin:34px 0 0;font:400 clamp(30px,8.4vw,44px)/1.08 "Alfa Slab One",Rockwell,Georgia,serif;letter-spacing:.01em;color:var(--altin)}
+.yok p{margin:14px 0 0;color:#d9cfb6;font-size:18px}
+.yok-dugme{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.yok-not{margin-top:44px;color:#8d8370;font-size:15px}
+</style>
+</head>
+<body>
+<nav class="ust" aria-label="Site"><a class="ust-ad" href="./">Kılıç Yolu</a></nav>
+<main class="yok">
+  <div class="yok-kapi"><img src="gorsel/harita/2.jpg" alt="" width="400" height="700"><span aria-hidden="true">404</span></div>
+  <div lang="tr" data-blok>
+    <h1>Bu kapı bir yere açılmıyor</h1>
+    <p>Aradığın sayfa taşınmış ya da hiç olmamış olabilir. Yola buradan devam et.</p>
+    <div class="yok-dugme"><a class="dugme" href="./">Ana sayfaya dön</a><a class="dugme dugme-ikinci" href="rehber.html">Rehber</a><a class="dugme dugme-ikinci" href="destek.html">Destek</a></div>
+  </div>
+  <div lang="en" data-blok>
+    <h1>This gate leads nowhere</h1>
+    <p>The page you are looking for may have moved or may never have existed. Pick up the road from here.</p>
+    <div class="yok-dugme"><a class="dugme" href="en/">Back to the home page</a><a class="dugme dugme-ikinci" href="en/rehber.html">Guide</a><a class="dugme dugme-ikinci" href="en/destek.html">Support</a></div>
+  </div>
+  <p class="yok-not">© 2026 Kılıç Yolu</p>
+</main>
+</body>
+</html>
