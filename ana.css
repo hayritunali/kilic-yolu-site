@@ -1,0 +1,112 @@
+/* Kılıç Yolu: ana sayfa. Ortak renkler ve yazı tipleri site.css'te. */
+.ana{overflow-x:hidden}
+.ana h2{margin:0;font:400 clamp(27px,6.4vw,40px)/1.12 "Alfa Slab One",Rockwell,Georgia,serif;letter-spacing:.01em;color:var(--yazi);text-wrap:balance}
+.ana .giris{max-width:34rem;margin:12px 0 0;color:var(--soluk);font-size:18px;line-height:1.5}
+.sinir{max-width:68rem;margin-inline:auto;padding-inline:20px}
+main>section{padding-block:clamp(56px,11vw,104px) 0}
+
+/* düğmeler */
+.dugme{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:1px solid #f9dd8f;border-radius:10px;background:linear-gradient(180deg,#f8d77c,#d9a233);color:#221605;font:600 18px/1 "Barlow","Segoe UI",Arial,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 1px 0 #fff3c9 inset,0 10px 24px -10px rgba(217,162,51,.7)}
+.dugme:active{transform:translateY(1px)}
+.dugme:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.dugme-ikinci{border-color:rgba(246,207,106,.55);background:rgba(14,11,7,.55);color:var(--altin);box-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* kapak */
+.ana .kapak{display:block;min-height:min(100svh,880px);padding:0;text-align:left;background:#0b0805}
+.ana .kapak::before{background:url(gorsel/kapak.jpg) center 30%/cover no-repeat}
+.ana .kapak::after{background:linear-gradient(to bottom,rgba(8,6,3,.72) 0,rgba(8,6,3,0) 18%,rgba(8,6,3,0) 40%,rgba(14,11,7,.9) 76%,var(--zemin) 100%)}
+.ustbar{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:68rem;margin:0 auto;padding:16px 20px}
+.ustbar a{color:var(--yazi);text-decoration:none;font-weight:600;font-size:16px}
+.ustbar-ad{font:400 19px/1 "Alfa Slab One",Rockwell,Georgia,serif!important;color:var(--altin)!important;letter-spacing:.02em}
+.ustbar-sag{display:flex;align-items:center;gap:18px}
+.ustbar-giris{padding:9px 14px;border:1px solid rgba(246,207,106,.5);border-radius:8px;background:rgba(14,11,7,.5)}
+.kapak-ic{position:absolute!important;inset:auto 0 0 0;max-width:68rem;margin:0 auto;padding:0 20px clamp(28px,6vw,56px)}
+.ana .kapak h1{font-size:clamp(52px,15.5vw,112px);letter-spacing:.01em;line-height:.95}
+.ana .kapak h1::after{display:none}
+.kapak-soz{max-width:26rem;margin:16px 0 0;font-size:clamp(19px,4.9vw,23px);line-height:1.38;color:#f6eedb;text-shadow:0 1px 6px #000}
+.kapak-dugme{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
+.kapak-durum{margin:18px 0 0;color:#cfc3a6;font-size:15.5px;text-shadow:0 1px 4px #000}
+.kapak-durum::before{content:"";display:inline-block;width:8px;height:8px;margin-right:9px;border-radius:50%;background:var(--kapi);box-shadow:0 0 10px var(--kapi);vertical-align:1px}
+
+/* yol: kapı biçimli yirmi harita */
+.yol-serit{margin-top:28px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.yol-serit::-webkit-scrollbar{display:none}
+.yol-serit:focus-visible{outline:2px solid var(--altin);outline-offset:-2px}
+.yol-serit ol{display:flex;gap:14px;width:max-content;margin:0;padding:6px max(20px,calc((100vw - 68rem)/2 + 20px)) 30px;list-style:none}
+.kapi{position:relative;flex:none;width:clamp(196px,56vw,244px);aspect-ratio:4/7;scroll-snap-align:center;border-radius:122px 122px 10px 10px;overflow:hidden;background:#1a140c;box-shadow:0 0 0 1px rgba(246,207,106,.42),0 0 0 5px #120e08,0 0 0 6px rgba(246,207,106,.16),0 22px 34px -18px #000}
+.kapi img{display:block;width:100%;height:100%;object-fit:cover}
+.kapi::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,7,4,.62) 0,rgba(10,7,4,0) 24%,rgba(10,7,4,0) 52%,rgba(10,7,4,.94) 100%)}
+.kapi-no{position:absolute;z-index:1;top:20px;left:0;right:0;text-align:center;font:400 30px/1 "Alfa Slab One",Rockwell,Georgia,serif;color:var(--altin);text-shadow:0 2px 8px #000}
+.kapi-yazi{position:absolute;z-index:1;left:16px;right:16px;bottom:16px}
+.kapi-yazi b{display:block;font:600 24px/1.08 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em;color:#fff6de}
+.kapi-yazi span{display:block;margin-top:5px;color:#d5c9ab;font-size:15px;line-height:1.25}
+/* kartların altından geçen yol çizgisi */
+.yol-serit ol{position:relative}
+.yol-serit ol::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:1px;background:linear-gradient(90deg,transparent,rgba(246,207,106,.45) 6%,rgba(246,207,106,.45) 94%,transparent)}
+.yol-alt{display:flex;align-items:center;gap:16px;margin-top:6px}
+.yol-cubuk{flex:1;height:3px;border-radius:3px;background:rgba(246,207,106,.16);overflow:hidden}
+.yol-cubuk i{display:block;height:100%;background:var(--altin);transform:scaleX(.05);transform-origin:left;transition:transform .12s linear}
+.yol-sayi{font:600 19px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--soluk);min-width:3.4em;text-align:right}
+.yol-sayi b{color:var(--altin);font-size:24px}
+.yol-ok{display:none;gap:8px}
+.yol-ok button{width:44px;height:44px;border:1px solid rgba(246,207,106,.4);border-radius:50%;background:#17120b;color:var(--altin);font-size:24px;line-height:1;cursor:pointer}
+.yol-ok button:focus-visible{outline:2px solid var(--altin);outline-offset:3px}
+@media (hover:hover) and (min-width:760px){.yol-ok{display:flex}}
+
+/* sınıflar */
+.sinif-cift{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.sinif-cift figure{position:relative;margin:0}
+.sinif-cift img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px var(--cizgi)}
+.sinif-cift figure:nth-child(2){margin-top:34px}
+.sinif-cift figcaption{padding:14px 2px 0}
+.sinif-cift b{display:block;font:400 clamp(24px,6.2vw,34px)/1 "Alfa Slab One",Rockwell,Georgia,serif;color:var(--altin)}
+.sinif-cift span{display:block;margin-top:8px;color:var(--soluk);font-size:16.5px;line-height:1.45}
+
+/* özellikler */
+.ozellik{display:grid;grid-template-columns:1fr;margin:22px 0 0;padding:0;list-style:none}
+.ozellik li{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--cizgi)}
+.ozellik li:first-child{border-top:1px solid var(--cizgi)}
+.ozellik img{flex:none;width:64px;height:64px;border-radius:12px;box-shadow:0 0 0 1px rgba(246,207,106,.45)}
+.ozellik b{display:block;font:600 22px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em;color:#fff3d6}
+.ozellik span{display:block;margin-top:3px;color:var(--soluk);font-size:16.5px;line-height:1.42}
+@media (min-width:760px){.ozellik{grid-template-columns:1fr 1fr;column-gap:44px}.ozellik li:nth-child(2){border-top:1px solid var(--cizgi)}}
+
+/* ön kayıt */
+.onkayit{margin-top:clamp(56px,11vw,104px);padding-block:clamp(40px,8vw,64px)!important;border-block:1px solid rgba(246,207,106,.3);background:radial-gradient(120% 140% at 50% 0,#22190c 0,#15100a 55%,#110d08 100%)}
+.onkayit-ic{display:grid;gap:26px}
+.onkayit p{margin:12px 0 0;max-width:32rem;color:#d9cfb6;font-size:18px;line-height:1.5}
+.onkayit-form label{display:block;margin-bottom:8px;font-weight:600;font-size:16px;color:var(--yazi)}
+.onkayit-satir{display:flex;flex-wrap:wrap;gap:10px}
+.onkayit-satir input{flex:1 1 15rem;min-width:0;min-height:50px;padding:0 16px;border:1px solid rgba(246,207,106,.45);border-radius:10px;background:#0b0805;color:var(--yazi);font:400 18px/1 "Barlow","Segoe UI",Arial,sans-serif}
+.onkayit-satir input::placeholder{color:#7d735f}
+.onkayit-satir input:focus-visible{outline:2px solid var(--altin);outline-offset:2px}
+.onkayit-satir .dugme{flex:1 1 9rem}
+.onkayit .onkayit-not{margin-top:12px;font-size:15px;color:var(--soluk)}
+@media (min-width:860px){.onkayit-ic{grid-template-columns:1fr 1fr;align-items:center;gap:56px}}
+
+/* duyurular */
+.duyuru ul{display:grid;gap:0;margin:22px 0 0;padding:0;list-style:none}
+.duyuru li{padding:18px 0;border-bottom:1px solid var(--cizgi)}
+.duyuru li:first-child{border-top:1px solid var(--cizgi)}
+.duyuru time{font:600 16px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.04em;color:var(--koyu-altin)}
+.duyuru h3{margin:7px 0 0;font:600 23px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em;color:#fff3d6}
+.duyuru p{margin:6px 0 0;max-width:44rem;color:var(--soluk);font-size:16.5px;line-height:1.5}
+@media (min-width:860px){.duyuru ul{grid-template-columns:repeat(3,1fr);gap:0 36px}.duyuru li{border-top:1px solid var(--cizgi)}}
+
+/* taban */
+.taban{margin-top:clamp(64px,12vw,112px);border-top:1px solid var(--cizgi);background:#0a0805}
+.taban .sinir{display:grid;gap:18px;padding-block:34px 44px}
+.taban-ad{font:400 24px/1 "Alfa Slab One",Rockwell,Georgia,serif;color:var(--altin);text-decoration:none;letter-spacing:.02em}
+.taban ul{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0;padding:0;list-style:none;font-size:16px}
+.taban-sosyal a{font-weight:600;color:var(--yazi)}
+.taban-bag a{color:var(--soluk)}
+.taban-not{margin:6px 0 0;color:#8d8370;font-size:15px}
+
+/* geniş ekran */
+@media (min-width:900px){
+  .ana .kapak{min-height:min(100svh,820px)}
+  .ana .kapak::before{background:url(gorsel/kapak-genis.jpg) center 64%/cover no-repeat}
+  .ana .kapak::after{background:linear-gradient(to bottom,rgba(8,6,3,.7) 0,rgba(8,6,3,0) 20%,rgba(8,6,3,0) 62%,rgba(14,11,7,.9) 92%,var(--zemin) 100%),linear-gradient(to right,rgba(8,6,3,.78) 0,rgba(8,6,3,0) 52%)}
+  .sinif-cift{gap:28px;max-width:52rem}
+  .sinif-cift figure:nth-child(2){margin-top:64px}
+}

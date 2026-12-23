@@ -3,48 +3,193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kılıç Yolu</title>
-<meta name="description" content="Kılıç Yolu: tek elle oynanan, karakterin kendi dövüştüğü fantastik aksiyon rol yapma oyunu. Android için geliştiriliyor.">
+<title>Kılıç Yolu: yirmi harita, her kapıda bir Bekçi</title>
+<meta name="description" content="Kılıç Yolu, tek elle oynanan ve karakterin kendi dövüştüğü bir aksiyon rol yapma oyunu. Yirmi harita, her kapıda bir Bekçi. Android için geliştiriliyor; ön kayıt açık.">
+<meta name="theme-color" content="#0e0b07">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="gorsel/simge-site.png">
+<link rel="canonical" href="https://kilicyolu.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kılıç Yolu">
+<meta property="og:title" content="Kılıç Yolu">
+<meta property="og:description" content="Yirmi harita, her kapıda bir Bekçi. Karakterin sen yokken de savaşır. Android için geliştiriliyor; ön kayıt açık.">
+<meta property="og:url" content="https://kilicyolu.com/">
+<meta property="og:image" content="https://kilicyolu.com/gorsel/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="gorsel/kapak.jpg" media="(max-width: 899px)">
+<link rel="preload" as="image" href="gorsel/kapak-genis.jpg" media="(min-width: 900px)">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="ana.css">
 </head>
-<body>
+<body class="ana">
+
 <header class="kapak">
-  <h1>Kılıç Yolu</h1>
-  <p class="soz">Tek elle oynanan, karakterin kendi dövüştüğü fantastik bir aksiyon rol yapma oyunu.</p>
-  <span class="durum etiket">Android için geliştiriliyor · Kapalı deneme</span>
+  <nav class="ustbar" aria-label="Site">
+    <a class="ustbar-ad" href="./" aria-current="page">Kılıç Yolu</a>
+    <span class="ustbar-sag">
+      <a href="en/" lang="en" hreflang="en">English</a>
+      <a class="ustbar-giris" href="giris.html">Giriş yap</a>
+    </span>
+  </nav>
+  <div class="kapak-ic">
+    <h1>Kılıç Yolu</h1>
+    <p class="kapak-soz">Yirmi harita, her kapıda bir Bekçi. Karakterin sen yokken de savaşır.</p>
+    <p class="kapak-dugme">
+      <a class="dugme" href="#onkayit">Ön kayıt ol</a>
+      <a class="dugme dugme-ikinci" href="#yol">Yolu gör</a>
+    </p>
+    <p class="kapak-durum">Android için geliştiriliyor. Kapalı deneme sürüyor.</p>
+  </div>
 </header>
 
-<main class="govde">
-  <h2>Oyun hakkında</h2>
-  <p>Kılıç Yolu, Android telefonlar için geliştirilen bir mobil oyundur. Bir sınıf seçer, kapılarla birbirine bağlanan haritalarda canavar keser, kapı Bekçilerini yener ve karakterini güçlendirirsin. Karakterin sen yokken de savaşmaya devam eder; döndüğünde ganimetin seni bekler.</p>
-  <ul class="izgara">
-    <li><b>İki sınıf</b><span>Yakın dövüşçü Akıncı ya da uzaktan vuran Simyacı; her birinin dört becerisi var.</span></li>
-    <li><b>Haritalar ve Bekçiler</b><span>Her haritanın kapısını bir Bekçi tutar. Onu yenen bir sonraki haritaya geçer.</span></li>
-    <li><b>Boss dövüşleri</b><span>Dünya Boss'ları, Kişisel Boss ve kat kat yükselen zindanlar.</span></li>
-    <li><b>Eşya ve binek</b><span>Eşyalarını güçlendir, mücevher tak, bineğini büyüt.</span></li>
-    <li><b>Sen yokken ganimet</b><span>AFK süren varken oyun kapalıyken de altın, tecrübe ve eşya birikir.</span></li>
-    <li><b>Hesabında saklı</b><span>Google ile girersin; karakterin hesabına kaydedilir, telefon değiştirsen de geri gelir.</span></li>
+<main>
+
+<section class="yol" id="yol" aria-labelledby="yol-baslik">
+  <div class="sinir">
+    <h2 id="yol-baslik">Şehir Merkezi'nden Ebedi Taht'a</h2>
+    <p class="giris">Haritalar kapılarla birbirine bağlı. Her kapıyı bir Bekçi tutar; onu yenen sıradaki haritaya geçer.</p>
+  </div>
+  <div class="yol-serit" tabindex="0" aria-label="Yirmi harita, sırayla">
+    <ol>
+      <li class="kapi"><img src="gorsel/harita/1.jpg" alt="" width="400" height="700"><span class="kapi-no">1</span><div class="kapi-yazi"><b>Şehir Merkezi</b><span>Bekçi: Surların Bekçisi</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/2.jpg" alt="" width="400" height="700"><span class="kapi-no">2</span><div class="kapi-yazi"><b>Eski Liman</b><span>Bekçi: Batık Kaptan</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/3.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">3</span><div class="kapi-yazi"><b>Sisli Mezarlık</b><span>Bekçi: Mezar Bekçisi</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/4.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">4</span><div class="kapi-yazi"><b>Kervan Yolu</b><span>Bekçi: Kum Efendisi</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/5.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">5</span><div class="kapi-yazi"><b>Karaorman</b><span>Bekçi: Orman Ruhu</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/6.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">6</span><div class="kapi-yazi"><b>Maden Ocakları</b><span>Bekçi: Taş Kral</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/7.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">7</span><div class="kapi-yazi"><b>Donmuş Kale</b><span>Bekçi: Buz Lordu</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/8.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">8</span><div class="kapi-yazi"><b>Yanık Topraklar</b><span>Bekçi: Kül Hükümdarı</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/9.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">9</span><div class="kapi-yazi"><b>Batık Tapınak</b><span>Bekçi: Kadim Muhafız</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/10.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">10</span><div class="kapi-yazi"><b>Gölge Hisarı</b><span>Bekçi: Gölge Kral</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/11.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">11</span><div class="kapi-yazi"><b>Bulut Geçidi</b><span>Bekçi: Zincir Bekçisi</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/12.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">12</span><div class="kapi-yazi"><b>Kristal Bozkır</b><span>Bekçi: Kristal Han</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/13.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">13</span><div class="kapi-yazi"><b>Yıldırım Yaylası</b><span>Bekçi: Yıldırım Beyi</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/14.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">14</span><div class="kapi-yazi"><b>Zehirli Bataklık</b><span>Bekçi: Bataklık Efendisi</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/15.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">15</span><div class="kapi-yazi"><b>Devler Vadisi</b><span>Bekçi: Vadinin Devi</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/16.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">16</span><div class="kapi-yazi"><b>Altın Bahçeler</b><span>Bekçi: Altın Vezir</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/17.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">17</span><div class="kapi-yazi"><b>Çarklar Şehri</b><span>Bekçi: Saat Ustası</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/18.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">18</span><div class="kapi-yazi"><b>Gök Rasathanesi</b><span>Bekçi: Baş Müneccim</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/19.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">19</span><div class="kapi-yazi"><b>Ejder Yuvası</b><span>Bekçi: Ejder Muhafızı</span></div></li>
+      <li class="kapi"><img src="gorsel/harita/20.jpg" alt="" width="400" height="700" loading="lazy"><span class="kapi-no">20</span><div class="kapi-yazi"><b>Ebedi Taht</b><span>Bekçi: Ebedi Hükümdar</span></div></li>
+    </ol>
+  </div>
+  <div class="sinir yol-alt">
+    <div class="yol-cubuk" aria-hidden="true"><i></i></div>
+    <span class="yol-sayi"><b>1</b> / 20</span>
+    <span class="yol-ok">
+      <button type="button" data-yon="-1" aria-label="Önceki haritalar">‹</button>
+      <button type="button" data-yon="1" aria-label="Sonraki haritalar">›</button>
+    </span>
+  </div>
+</section>
+
+<section class="siniflar sinir" aria-labelledby="sinif-baslik">
+  <h2 id="sinif-baslik">İki sınıf, aynı güç</h2>
+  <p class="giris">Hangisini seçersen seç geride kalmazsın. Aynı eşyayla ikisi de aynı gücü taşır; fark, dövüşme biçiminde.</p>
+  <div class="sinif-cift">
+    <figure>
+      <img src="gorsel/akinci.jpg" alt="Zırhlı, kılıçlı ve kalkanlı Akıncı, şehir kapısına doğru yürüyor" width="560" height="700" loading="lazy">
+      <figcaption><b>Akıncı</b><span>Yakın dövüşçü. Düşmanın dibine girer, kılıcıyla keser. Dört becerisi var.</span></figcaption>
+    </figure>
+    <figure>
+      <img src="gorsel/simyaci.jpg" alt="Kukuletalı Simyacı, bir elinde iksir, öbüründe mavi taşlı asa" width="560" height="700" loading="lazy">
+      <figcaption><b>Simyacı</b><span>Uzaktan vurur. Asası ve iksirleriyle savaşır. Dört becerisi var.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="oyun sinir" aria-labelledby="oyun-baslik">
+  <h2 id="oyun-baslik">Yolda seni bekleyenler</h2>
+  <ul class="ozellik">
+    <li><img src="gorsel/simge-boss.jpg" alt="" width="168" height="168" loading="lazy"><div><b>Boss dövüşleri</b><span>Dünya Boss'ları, Kişisel Boss ve kat kat yükselen zindanlar.</span></div></li>
+    <li><img src="gorsel/simge-afk.jpg" alt="" width="168" height="168" loading="lazy"><div><b>Sen yokken ganimet</b><span>AFK süren varken oyun kapalıyken de altın, tecrübe ve eşya birikir.</span></div></li>
+    <li><img src="gorsel/simge-demirci.jpg" alt="" width="168" height="168" loading="lazy"><div><b>Demirci</b><span>Eşyalarını güçlendir, mücevher işle ve tak.</span></div></li>
+    <li><img src="gorsel/simge-arena.jpg" alt="" width="168" height="168" loading="lazy"><div><b>Arena</b><span>Diğer oyuncularla dövüş, puan topla, Arena mağazasında harca.</span></div></li>
+    <li><img src="gorsel/simge-lonca.jpg" alt="" width="168" height="168" loading="lazy"><div><b>Lonca</b><span>Bir loncaya katıl ya da kendininkini kur; görevleri birlikte yapın.</span></div></li>
+    <li><img src="gorsel/simge-hesap.jpg" alt="" width="168" height="168" loading="lazy"><div><b>Hesabında saklı</b><span>Karakterin hesabına kaydedilir. Telefon değiştirsen de geri gelir.</span></div></li>
   </ul>
+</section>
 
-  <h2>Hesap ve veriler</h2>
-  <p>Oyuna Google hesabınla girilir. Google'dan yalnızca hesabını tanımak için gereken bilgileri (hesap kimliği, e-posta adresi, ad ve profil resmi bağlantısı) alırız; bunları karakterini hesabına bağlamak ve geri yüklemek için kullanırız. Reklam yoktur, verilerini satmayız. Ayrıntılar <a href="gizlilik.html">Gizlilik Politikası</a> sayfasında; hesabını ve verilerini silme yolu da orada anlatılır.</p>
+<section class="onkayit" id="onkayit" aria-labelledby="onkayit-baslik">
+  <div class="sinir onkayit-ic">
+    <div>
+      <h2 id="onkayit-baslik">Çıkış günü haberin olsun</h2>
+      <p>E-postanı bırak. Oyun Google Play'e çıktığı gün haber veririz; ilk girişinde ön kayıt hediyen posta kutunda seni bekler.</p>
+    </div>
+    <form class="onkayit-form" novalidate>
+      <label for="onkayit-eposta">E-posta adresin</label>
+      <div class="onkayit-satir">
+        <input id="onkayit-eposta" name="eposta" type="email" inputmode="email" autocomplete="email" placeholder="ad@ornek.com" required>
+        <button class="dugme" type="submit">Ön kayıt ol</button>
+      </div>
+      <p class="onkayit-not" role="status">Adresini yalnızca çıkış haberi ve hediyen için kullanırız. İstediğin an sildirebilirsin.</p>
+    </form>
+  </div>
+</section>
 
-  <h2>İletişim</h2>
-  <p>Sorular ve destek için: <a href="mailto:kilicyoludestek@gmail.com">kilicyoludestek@gmail.com</a></p>
+<section class="duyuru sinir" aria-labelledby="duyuru-baslik">
+  <h2 id="duyuru-baslik">Son duyurular</h2>
+  <ul>
+      <li><time>20 Aralık 2026</time><h3>Karakter ekranı ve 3 karakter</h3><p>BAŞLA&#x27;dan sonra artık karakter ekranı geliyor: karakterin bulunduğu haritanın önünde durur, BAŞLAT ile oyuna girersin. Sağdaki boş yuvalara dokunup aynı hesapta toplam 3…</p></li>
+      <li><time>20 Aralık 2026</time><h3>Telefon bildirimleri</h3><p>Yeni uygulama sürümüyle bildirimler geldi: AFK süren dolunca, günlük hakların yenilenince, akşam Akın Saati ve cumartesi Boss Yarışı başlayınca telefonuna haber verilir…</p></li>
+      <li><time>20 Aralık 2026</time><h3>Hafta sonu Boss Yarışı</h3><p>Her cumartesi ve pazar Boss&#x27;lara verdiğin hasar toplanır, sunucuda sıralanır. Diğer &gt; Etkinlik &gt; Boss Yarışı ekranında sıranı görürsün. Yarış pazar gece yarısı biter…</p></li>
+  </ul>
+</section>
 
-  <hr>
-  <section lang="en">
-    <h2>About (English)</h2>
-    <p>Kılıç Yolu is a fantasy action RPG for Android phones, played with one hand, where your character fights on its own. Pick a class, clear gate-linked maps, defeat the Gatekeepers and bosses, and grow stronger. The game is in development and currently in closed testing.</p>
-    <p>You sign in with your Google account. We receive only what is needed to identify your account (account ID, email address, name and profile picture link) and use it to link your character to your account and restore it on a new device. There are no ads and we do not sell your data. See the <a href="gizlilik.html#en">Privacy Policy</a> and <a href="kosullar.html#en">Terms of Use</a>.</p>
-  </section>
 </main>
 
-<footer class="alt"><div>
-  <span>© 2026 Kılıç Yolu</span>
-  <a href="gizlilik.html">Gizlilik Politikası</a>
-  <a href="kosullar.html">Kullanım Koşulları</a>
-  <a href="mailto:kilicyoludestek@gmail.com">İletişim</a>
-</div></footer>
+<footer class="taban">
+  <div class="sinir">
+    <a class="taban-ad" href="./">Kılıç Yolu</a>
+    <ul class="taban-sosyal">
+      <li><a href="https://www.instagram.com/kilicyolu/" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.tiktok.com/@kilicyolu" rel="noopener">TikTok</a></li>
+      <li><a href="https://www.threads.net/@kilicyolu" rel="noopener">Threads</a></li>
+    </ul>
+    <ul class="taban-bag">
+      <li><a href="gizlilik.html">Gizlilik Politikası</a></li>
+      <li><a href="kosullar.html">Kullanım Koşulları</a></li>
+      <li><a href="hesap-silme.html">Hesap silme</a></li>
+      <li><a href="mailto:destek@kilicyolu.com">destek@kilicyolu.com</a></li>
+    </ul>
+    <p class="taban-not">© 2026 Kılıç Yolu</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var serit = document.querySelector('.yol-serit');
+  if (!serit) return;
+  var cubuk = document.querySelector('.yol-cubuk i');
+  var sayi = document.querySelector('.yol-sayi b');
+  var kartlar = serit.querySelectorAll('.kapi');
+  var bekle = false;
+  function guncelle() {
+    bekle = false;
+    var enfazla = serit.scrollWidth - serit.clientWidth;
+    var oran = enfazla > 0 ? serit.scrollLeft / enfazla : 0;
+    cubuk.style.transform = 'scaleX(' + Math.max(0.05, oran).toFixed(3) + ')';
+    var orta = serit.scrollLeft + serit.clientWidth / 2, en = 0, yakin = 1e9;
+    for (var i = 0; i < kartlar.length; i++) {
+      var m = Math.abs(kartlar[i].offsetLeft + kartlar[i].offsetWidth / 2 - orta);
+      if (m < yakin) { yakin = m; en = i; }
+    }
+    if (oran > 0.995) en = kartlar.length - 1;
+    if (oran < 0.005) en = 0;
+    sayi.textContent = en + 1;
+  }
+  serit.addEventListener('scroll', function () { if (!bekle) { bekle = true; requestAnimationFrame(guncelle); } }, { passive: true });
+  var dugmeler = document.querySelectorAll('.yol-ok button');
+  for (var d = 0; d < dugmeler.length; d++) {
+    dugmeler[d].addEventListener('click', function () {
+      serit.scrollBy({ left: Number(this.getAttribute('data-yon')) * serit.clientWidth * 0.8, behavior: 'smooth' });
+    });
+  }
+  guncelle();
+})();
+</script>
 </body>
 </html>
