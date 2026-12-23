@@ -1,4 +1,4 @@
-/* Kılıç Yolu sitesi: dil seçimi, harita şeridi, ön kayıt, canlı duyurular. Aslı oyun deposunda site/ klasöründe.
+/* Kılıç Yolu sitesi: dil seçimi, harita şeridi, ön kayıt, destek formu, canlı duyurular. Aslı oyun deposunda site/ klasöründe.
    Dış kitaplık yok. Sunucu adresleri gizli değildir (açık anahtar; yalnız on_kayit_ekle çağrılabilir). */
 (function () {
   'use strict';
@@ -85,6 +85,45 @@
       }).catch(function () {
         goster('hata', 'ag'); dugme.disabled = false; dugme.textContent = dugmeYazi;
       });
+    });
+  }
+
+  /* ── destek formu: yazılanı hazır bir e-postaya çevirir, ziyaretçinin posta uygulamasını açar (sunucuya bir şey gitmez) ── */
+  var destek = document.querySelector('form[data-destek]');
+  if (destek) {
+    var dSonuc = destek.querySelector('.destek-sonuc');
+    var dGoster = function (tur, anahtar) {
+      dSonuc.textContent = destek.getAttribute('data-m-' + anahtar);
+      dSonuc.setAttribute('data-tur', tur);
+      dSonuc.hidden = false;
+    };
+    destek.addEventListener('submit', function (olay) {
+      olay.preventDefault();
+      var mesaj = destek.elements.mesaj.value.trim();
+      if (mesaj.length < 10) { dGoster('hata', 'kisa'); destek.elements.mesaj.focus(); return; }
+      var satirlar = [mesaj, ''];
+      var karakter = destek.elements.karakter.value.trim();
+      var sunucu = destek.elements.sunucu.value.replace(/\D/g, '');
+      if (karakter) satirlar.push(destek.getAttribute('data-e-karakter') + ': ' + karakter);
+      if (sunucu) satirlar.push(destek.getAttribute('data-e-sunucu') + ': ' + sunucu);
+      var adres = 'mailto:' + destek.getAttribute('data-adres') +
+        '?subject=' + encodeURIComponent('Kılıç Yolu: ' + destek.elements.konu.value) +
+        '&body=' + encodeURIComponent(satirlar.join('\r\n'));
+      destek.setAttribute('data-son', adres);
+      dGoster('tamam', 'hazir');
+      location.href = adres;
+    });
+  }
+  var kopyalar = document.querySelectorAll('button[data-kopya]');
+  for (var kp = 0; kp < kopyalar.length; kp++) {
+    kopyalar[kp].addEventListener('click', function () {
+      var dugmeK = this, yazi = dugmeK.getAttribute('data-kopya');
+      var bitti = function () { dugmeK.textContent = dugmeK.getAttribute('data-tamam'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(yazi).then(bitti, function () { /* kopyalanamadı: adres yanında yazıyor */ }); return; }
+      try {
+        var gecici = document.createElement('textarea'); gecici.value = yazi; document.body.appendChild(gecici);
+        gecici.select(); document.execCommand('copy'); document.body.removeChild(gecici); bitti();
+      } catch (e) { /* kopyalanamadı: adres yanında yazıyor */ }
     });
   }
 

@@ -49,3 +49,25 @@ a:focus-visible{outline:2px solid var(--altin);outline-offset:3px;border-radius:
 .taban-not{margin:6px 0 0;color:#8d8370;font-size:15px}
 .metin+.taban{margin-top:0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* destek sayfası: sık sorulanlar (açılır sorular) ve e-posta hazırlayan form */
+.sss{margin-top:12px;border-top:1px solid var(--cizgi)}
+.sss details{border-bottom:1px solid var(--cizgi)}
+.sss summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;padding:12px 2px;cursor:pointer;list-style:none;font-weight:600;font-size:18.5px;line-height:1.3;color:#fff3d6}
+.sss summary::-webkit-details-marker{display:none}
+.sss summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px 0;border-right:2px solid var(--altin);border-bottom:2px solid var(--altin);transform:rotate(45deg);transition:transform .15s}
+.sss details[open] summary::after{margin-bottom:-4px;transform:rotate(-135deg)}
+.sss summary:focus-visible{outline:2px solid var(--altin);outline-offset:2px;border-radius:4px}
+.sss details p{margin:0 0 18px;max-width:40rem;color:#d9cfb6}
+.destek-form{display:grid;margin-top:16px;padding:8px 18px 20px;border:1px solid var(--cizgi);border-radius:12px;background:var(--kat)}
+.destek-form label{display:block;margin:14px 0 7px;font-weight:600;font-size:16px}
+.destek-form label span{font-weight:400;color:var(--soluk)}
+.destek-form input,.destek-form select,.destek-form textarea{display:block;width:100%;min-height:50px;margin:0;padding:12px 14px;border:1px solid rgba(246,207,106,.45);border-radius:10px;background:#0b0805;color:var(--yazi);font:400 17.5px/1.4 "Barlow","Segoe UI",Arial,sans-serif}
+.destek-form textarea{min-height:150px;resize:vertical}
+.destek-form input:focus-visible,.destek-form select:focus-visible,.destek-form textarea:focus-visible{outline:2px solid var(--altin);outline-offset:2px}
+.destek-cift{display:grid;grid-template-columns:minmax(0,1fr) 7.5rem;gap:12px}
+.metin .destek-form .dugme{margin:18px 0 0;justify-self:start}
+.metin .destek-sonuc{margin:14px 0 0;padding:12px 14px;border:1px solid var(--altin);border-radius:10px;background:#0b0805;color:#fff3d6}
+.metin .destek-sonuc[data-tur="hata"]{border-color:#e0876c;color:var(--yazi)}
+.kopya{padding:0;border:0;background:none;color:var(--altin);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.kopya:focus-visible{outline:2px solid var(--altin);outline-offset:3px;border-radius:4px}
