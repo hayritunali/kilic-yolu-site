@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Kılıç Yolu</title>
+<meta name="theme-color" content="#0e0b07">
+<link rel="stylesheet" href="site.css">
+<!-- Tarayıcıdan Google girişinin oyuna dönüşü (kabuk 8; docs/giris.md). Google'ın adresin # bölümüne yazdığı kimlik jetonu yalnız telefondaki oyuna verilir:
+     sunucuya gitmez, saklanmaz, adres çubuğundan hemen silinir. Dış betik ve dış kaynak YOKTUR, eklenmez. -->
+<style>
+body{min-height:100vh;margin:0;display:flex;align-items:center;justify-content:center;background:#0e0b07;color:#f2e9d6;font-family:"Barlow Condensed","Arial Narrow",sans-serif;text-align:center}
+main{max-width:22rem;padding:2rem 1.25rem}
+h1{font-family:"Alfa Slab One",serif;font-weight:400;font-size:1.7rem;margin:0 0 .6rem;color:#f4c45a}
+p{font-size:1.2rem;line-height:1.45;margin:0 0 1.4rem}
+a.don{display:block;padding:1rem;border-radius:.8rem;background:linear-gradient(#ffdc6b,#e9a820);color:#2a1a04;font-size:1.35rem;font-weight:700;text-decoration:none}
+a[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1 id="b">Kılıç Yolu</h1>
+<p id="m">Oyuna girmek için Kılıç Yolu uygulamasını aç.</p>
+<a class="don" id="d" hidden>Oyuna dön</a>
+</main>
+<script>
+(function () {
+  var p = new URLSearchParams(location.hash.slice(1)), s = new URLSearchParams(location.search), al = function (k) { return p.get(k) || s.get(k) || ''; };
+  var jeton = al('id_token'), durum = al('state'), sorun = al('error'), en = !/^tr/i.test(navigator.language || 'tr');
+  var yaz = function (b, m, d) { document.getElementById('b').textContent = b; document.getElementById('m').textContent = m; document.getElementById('d').textContent = d; };
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  if (en) { document.documentElement.lang = 'en'; yaz('Kılıç Yolu', 'Open the Kılıç Yolu app to play.', 'Back to the game'); }
+  if (!durum || !(jeton || sorun)) return;
+  if (sorun) yaz(en ? 'Sign-in not completed' : 'Giriş tamamlanmadı', en ? 'Go back to the game and try again.' : 'Oyuna dönüp yeniden deneyebilirsin.', en ? 'Back to the game' : 'Oyuna dön');
+  else yaz(en ? 'Sign-in complete' : 'Giriş tamam', en ? 'Tap the button if the game does not open by itself.' : 'Oyun kendiliğinden açılmazsa düğmeye dokun.', en ? 'Back to the game' : 'Oyuna dön');
+  var q = 'giris?durum=' + encodeURIComponent(durum) + (sorun ? '&hata=' + encodeURIComponent(sorun.slice(0, 60)) : '&jeton=' + encodeURIComponent(jeton));
+  var dogrudan = 'com.kilicyolu.game://' + q, paketli = 'intent://' + q + '#Intent;scheme=com.kilicyolu.game;package=com.kilicyolu.game;end';
+  /* Chrome'da kendiliğinden döner. Öbür tarayıcılarda (Huawei) sayfa kaybolmasın diye yalnız düğmeyle; ilk yol açılmazsa sonraki dokunuş öbürünü dener. */
+  var u = navigator.userAgent, chrome = /Chrome\//.test(u) && !/Huawei|HONOR|HMSCore|UCBrowser|MiuiBrowser|; wv\)/i.test(u), yol = chrome ? [paketli, dogrudan] : [dogrudan, paketli], n = 0;
+  var d = document.getElementById('d'); d.href = yol[0]; d.hidden = false;
+  if (!chrome && !sorun) document.getElementById('m').textContent = en ? 'Tap the button to go back to the game.' : 'Oyuna dönmek için düğmeye dokun.';
+  d.addEventListener('click', function () { n++; setTimeout(function () { d.href = yol[n % 2]; }, 300); });
+  if (chrome) setTimeout(function () { location.href = paketli; }, 250);
+})();
+</script>
+</body>
+</html>
