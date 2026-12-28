@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kılıç Yolu">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0b0805">
+<title>Kılıç Yolu</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="simge-180.png">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+html, body { margin: 0; height: 100%; background: #0b0805; overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+/* YUKLEME-EKRANI-BAS (0.262; Android paketinin açılış sayfası da bu bloğu kullanır: tools/paket_www.py) */
+#boot{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(30px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom));text-align:center;background:#0b0805;overflow:hidden;transition:opacity .5s ease;font-family:"Barlow Condensed","Arial Narrow",sans-serif;color:#f2e9d6}
+#boot .yresim{position:absolute;inset:-4%;z-index:0;background:url(kapak.jpg) center 38%/cover no-repeat;animation:bzoom 26s ease-in-out infinite alternate;will-change:transform}
+#boot::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(8,6,3,.8) 0%,rgba(8,6,3,.22) 17%,rgba(8,6,3,0) 32%,rgba(8,6,3,0) 52%,rgba(8,6,3,.78) 76%,rgba(8,6,3,.97) 100%)}
+#boot>.btop,#boot>.bbot{position:relative;z-index:2}
+#boot.out{opacity:0;pointer-events:none}
+#boot[hidden]{display:none}
+.btitle{font-family:"Alfa Slab One","Rockwell","Georgia",serif;font-size:46px;line-height:1;letter-spacing:.03em;color:#f6cf6a;text-shadow:0 2px 0 #5a3c10,0 0 26px rgba(0,0,0,.95),0 8px 22px rgba(0,0,0,.9)}
+.btitle::after{content:"";display:block;width:120px;height:2px;margin:12px auto 0;border-radius:2px;background:linear-gradient(90deg,transparent,#e3b04b,transparent)}
+.bbot{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ykart{box-sizing:border-box;width:min(100%,360px);padding:14px 16px 13px;border-radius:18px;background:linear-gradient(180deg,rgba(30,22,12,.8),rgba(12,9,5,.9));border:1px solid rgba(246,207,106,.24);box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.ysatir{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.bstage{min-width:0;font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#f2c14e;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bootPct{font-size:26px;font-weight:700;line-height:1;color:#fff6df;font-variant-numeric:tabular-nums}
+.bbar{position:relative;height:8px;margin:11px 0 9px;border-radius:99px;background:rgba(255,255,255,.11);overflow:hidden}
+.bbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;overflow:hidden;background:linear-gradient(90deg,#a8731f,#e9b743 60%,#fff1c2);box-shadow:0 0 12px rgba(242,193,78,.55)}
+.bbar i::before{content:"";position:absolute;top:0;bottom:0;left:0;width:60px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);animation:bsheen 1.6s linear infinite;will-change:transform}
+.yalt{font-size:13.5px;color:#cdbf9f;font-variant-numeric:tabular-nums}
+.yalt span:last-child{color:#9d9076}
+.btip{max-width:340px;min-height:40px;font-size:15px;line-height:1.35;color:#e2d6bd;text-shadow:0 1px 3px #000;transition:opacity .35s ease}
+@keyframes bzoom{from{transform:scale(1)}to{transform:scale(1.07) translateY(-1%)}}
+@keyframes bsheen{from{transform:translateX(-80px)}to{transform:translateX(360px)}}
+@media (prefers-reduced-motion:reduce){#boot .yresim,.bbar i::before{animation:none}}
+/* YUKLEME-EKRANI-SON */
+/* yalnız açılış sayfası: düğmeler, belirsiz çubuk, kartın görünmesi */
+.bbot { opacity: 0; transition: opacity .3s ease; }
+.bbot.gor { opacity: 1; }
+#bootPct:empty { display: none; }
+.bbar.belirsiz i { width: 36% !important; animation: bkay 1.15s ease-in-out infinite alternate; }
+.bbar[hidden], .yalt[hidden] { display: none; }
+@keyframes bkay { from { transform: translateX(-25%); } to { transform: translateX(205%); } }
+.bbtns { display: flex; flex-direction: column; gap: 9px; margin-top: 13px; }
+.bbtns[hidden] { display: none; }
+.bbtn { height: 50px; border: 0; border-radius: 14px; font: 700 18px/1 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .05em; color: #1d1406;
+  background: linear-gradient(180deg, #f8d880, #d9a233); box-shadow: 0 6px 18px rgba(217, 162, 51, .30), inset 0 1px 0 rgba(255, 255, 255, .6); transition: transform .08s ease; }
+.bbtn:active { transform: scale(.975); }
+.bbtn.ikincil { color: #f2e9d6; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.bbtn[hidden] { display: none; }
+
+/* iPhone: ana ekrana ekleme sayfası (açılışın kapak resmi üstünde) */
+#kurulum { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 12px; padding: 20px 16px 26px; overflow: auto;
+  color: #f2e9d6; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; background: linear-gradient(180deg, rgba(8,6,3,0) 0%, rgba(8,6,3,.55) 34%, rgba(8,6,3,.96) 70%); }
+#kurulum[hidden], #kurulum [hidden] { display: none; }
+.kt { box-sizing: border-box; width: min(100%, 390px); padding: 20px 18px 18px; border-radius: 6px; text-align: left; border: 1px solid #8b662b;
+  background: linear-gradient(180deg, #221a10, #0f0c08); box-shadow: 0 18px 40px rgba(0,0,0,.7), inset 0 0 0 3px #0c0906, inset 0 0 0 4px rgba(214,168,88,.38); }
+.kt h1 { margin: 0 0 5px; font: 700 23px/1.15 Cinzel, Georgia, serif; color: #f4d48a; }
+.kt p { margin: 0 0 15px; font-size: 18px; line-height: 1.32; color: #d9cdb2; }
+.kt ol { list-style: none; margin: 0; padding: 0; }
+.kt li { display: grid; grid-template-columns: 46px 1fr; gap: 13px; align-items: center; padding: 12px 0; border-top: 1px solid rgba(214,168,88,.24); font-size: 18.5px; line-height: 1.26; }
+.kt li b { color: #ffe3a3; font-weight: 700; }
+.kt li small { display: block; margin-top: 3px; font-size: 15.5px; color: #b9ab8d; }
+.kt li svg, .kt li img { box-sizing: border-box; width: 46px; height: 46px; padding: 9px; border-radius: 10px; border: 1px solid rgba(214,168,88,.5); background: linear-gradient(180deg, #2b3342, #12161e); color: #f4d48a; }
+.kt li img { padding: 0; }
+.kt .bbtn { display: block; width: 100%; box-sizing: border-box; text-align: center; text-decoration: none; line-height: 50px; }
+</style>
+</head>
+<body>
+<div id="boot" role="status">
+  <div class="yresim" aria-hidden="true"></div>
+  <div class="btop"><div class="btitle">Kılıç Yolu</div></div>
+  <div class="bbot" id="alt">
+    <div class="ykart">
+      <div class="ysatir"><span class="bstage" id="bootStage"></span><b id="bootPct"></b></div>
+      <div class="bbar" id="bootBar"><i id="bootFill"></i></div>
+      <div class="ysatir yalt" id="altSatir"><span id="bootMb"></span><span id="bootVer"></span></div>
+      <div class="bbtns" id="dugmeler" hidden><button class="bbtn" id="btn1" type="button"></button><button class="bbtn ikincil" id="btn2" type="button"></button></div>
+    </div>
+    <div class="btip" id="bootTip"></div>
+  </div>
+</div>
+<div id="kurulum" hidden>
+  <div class="kt" id="kEkle" hidden>
+    <h1>Oyunu ana ekrana ekle</h1>
+    <p>Kılıç Yolu iPhone'da ana ekrandaki simgeden açılır. Bir kez eklemen yeterli.</p>
+    <ol>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4"/><path d="M8 10.5H5.5v10h13v-10H16"/></svg><span><b>Paylaş</b> düğmesine dokun.<small>Göremiyorsan önce alttaki <b>•••</b> düğmesine bas.</small></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg><span>Listeden <b>Ana Ekrana Ekle</b>'yi seç, <b>Ekle</b>'ye dokun.<small>"Web Uygulaması Olarak Aç" yazıyorsa açık kalsın.</small></span></li>
+      <li><img src="simge-180.png" alt=""><span>Ana ekrandaki <b>Kılıç Yolu</b> simgesinden gir.<small>İlk açılışta oyun dosyaları iner. Wi-Fi önerilir.</small></span></li>
+    </ol>
+  </div>
+  <div class="kt" id="kDegil" hidden>
+    <h1>Bu sayfa iPhone içindir</h1>
+    <p>Bağlantıyı iPhone'unda, Safari ile aç. Android telefonda sana gönderilen uygulamayı kullan.</p>
+    <a class="bbtn" href="https://kilicyolu.com/">kilicyolu.com</a>
+  </div>
+  <div class="kt" id="kSorun" hidden>
+    <h1>Oyun açılamadı</h1>
+    <p id="kSorunM"></p>
+    <button class="bbtn" id="kSorunB" type="button">Yeniden dene</button>
+  </div>
+</div>
+<script src="kabuk.js"></script>
+</body>
+</html>

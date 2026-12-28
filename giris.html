@@ -37,6 +37,11 @@ a[hidden]{display:none}
   if (sorun) yaz(en ? 'Sign-in not completed' : 'Giriş tamamlanmadı', en ? 'Go back to the game and try again.' : 'Oyuna dönüp yeniden deneyebilirsin.', en ? 'Back to the game' : 'Oyuna dön');
   else yaz(en ? 'Sign-in complete' : 'Giriş tamam', en ? 'Tap the button if the game does not open by itself.' : 'Oyun kendiliğinden açılmazsa düğmeye dokun.', en ? 'Back to the game' : 'Oyuna dön');
   var q = 'giris?durum=' + encodeURIComponent(durum) + (sorun ? '&hata=' + encodeURIComponent(sorun.slice(0, 60)) : '&jeton=' + encodeURIComponent(jeton));
+  /* iPhone (docs/iphone.md): giriş aynı sekmede gidip gelir; yarım girişin işareti bu sitenin kendi kaydındadır, tutuyorsa oyuna kendiliğinden dönülür. Tutmuyorsa iPhone'da düğmeyle dönülür. */
+  var iphone = /iPhone|iPod/.test(navigator.userAgent), bizim = false;
+  try { bizim = (JSON.parse(localStorage.getItem('ky_tarayici') || 'null') || {}).durum === durum; } catch (e) {}
+  if (bizim) { location.replace('iphone/#' + q); return; }
+  if (iphone) { document.getElementById('d').href = 'iphone/#' + q; document.getElementById('d').hidden = false; return; }
   var dogrudan = 'com.kilicyolu.game://' + q, paketli = 'intent://' + q + '#Intent;scheme=com.kilicyolu.game;package=com.kilicyolu.game;end';
   /* Chrome'da kendiliğinden döner. Öbür tarayıcılarda (Huawei) sayfa kaybolmasın diye yalnız düğmeyle; ilk yol açılmazsa sonraki dokunuş öbürünü dener. */
   var u = navigator.userAgent, chrome = /Chrome\//.test(u) && !/Huawei|HONOR|HMSCore|UCBrowser|MiuiBrowser|; wv\)/i.test(u), yol = chrome ? [paketli, dogrudan] : [dogrudan, paketli], n = 0;

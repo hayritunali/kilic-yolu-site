@@ -1,0 +1,17 @@
+{
+  "name": "Kılıç Yolu",
+  "short_name": "Kılıç Yolu",
+  "description": "Kılıç Yolu, kapalı deneme",
+  "lang": "tr",
+  "id": "/iphone/",
+  "start_url": "/iphone/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0805",
+  "theme_color": "#0b0805",
+  "icons": [
+    { "src": "simge-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "simge-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
