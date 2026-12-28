@@ -136,6 +136,19 @@
   function yan() { if (document.getElementById('kyYan')) return; var d = document.createElement('div'); d.id = 'kyYan'; d.textContent = 'Telefonu dik tut'; document.body.appendChild(d); }
   if (document.body) yan(); else addEventListener('DOMContentLoaded', yan);
 
+  /* ALT ÇİZGİ: çentikli iPhone'larda sayfa ekranın en altına kadar uzanır, menünün yazıları ana ekran çizgisinin altında kalıyordu (gerçek iPhone, 29 Aralık 2026).
+     Oyun sayfası bütünüyle 14 puan yukarıda biter: bütün menüler ve pencereler birlikte kurtulur. Ana ekran düğmesi olan iPhone'da (812'den kısa) pay yoktur. */
+  if (!ACILIS && Math.max(screen.width, screen.height) >= 812) { document.documentElement.classList.add('kyAlt'); bicem.textContent += 'html.kyAlt{background:#0c0905}html.kyAlt body{height:calc(100% - 14px)}'; }
+
+  /* SES: iOS ses aygıtını o an veremezse resume() sözü reddedilir ("Failed to start the audio device"); hata sayılmaz, oyun sonraki dokunuşta yeniden dener.
+     Telefon görüşmesi, Siri gibi kesintiden sonra ses 'interrupted' kalır (oyun yalnız 'suspended' tanır): ilk dokunuşta geri açılır. */
+  (function () {
+    var AS = window.AudioContext || window.webkitAudioContext, sp = AS && AS.prototype, asilDevam = sp && sp.resume, sesler = []; if (!asilDevam) return;
+    sp.resume = function () { if (sesler.indexOf(this) < 0) sesler.push(this); var s; try { s = asilDevam.call(this); } catch (e) {} return Promise.resolve(s).catch(function () {}); };
+    function kesinti() { sesler.forEach(function (a) { if (a.state === 'interrupted') a.resume(); }); }
+    addEventListener('touchend', kesinti, { passive: true }); document.addEventListener('visibilitychange', function () { if (!document.hidden) kesinti(); });
+  })();
+
   /* ---- 5. AÇILIŞ SAYFASI: iPhone değilse yönlendir, ana ekranda değilse nasıl ekleneceğini göster, ekrandaysa oyunu başlat ---- */
   if (!ACILIS) return;
   var IPHONE = /iPhone|iPod/.test(navigator.userAgent) || !!deneme.iphone, EKRANDA = navigator.standalone === true || !!deneme.ekranda;
