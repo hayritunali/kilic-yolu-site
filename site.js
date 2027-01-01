@@ -61,6 +61,8 @@
   var kor = document.querySelector('.kapak-kor');
   if (kor && kor.getContext && !AZ && !(navigator.connection && navigator.connection.saveData)) {
     var kx = kor.getContext('2d'), K = [], kW = 0, kH = 0, kSon = 0, kAcik = false;
+    var kIsik = document.createElement('canvas'), kg = kIsik.getContext('2d'); kIsik.width = kIsik.height = 48;
+    var kd = kg.createRadialGradient(24, 24, 0, 24, 24, 24); kd.addColorStop(0, 'rgba(255,226,160,1)'); kd.addColorStop(0.12, 'rgba(255,190,90,.95)'); kd.addColorStop(0.3, 'rgba(255,130,40,.3)'); kd.addColorStop(1, 'rgba(255,90,20,0)'); kg.fillStyle = kd; kg.fillRect(0, 0, 48, 48);
     var kBoy = function () { kW = kor.width = kor.clientWidth; kH = kor.height = kor.clientHeight; };
     var kYeni = function (p, ilk) { p.x = Math.random() * kW; p.y = ilk ? Math.random() * kH : kH + 8; p.h = 14 + Math.random() * 42; p.b = 0.7 + Math.random() * 1.9; p.f = Math.random() * 6.3; p.s = 0.4 + Math.random() * 1.1; return p; };
     var kCiz = function (t) {
@@ -69,8 +71,7 @@
       for (var n = 0; n < K.length; n++) {
         var p = K[n]; p.y -= p.h * dt; p.x += Math.sin(t / 900 * p.s + p.f) * 11 * dt; if (p.y < kH * 0.1) kYeni(p);
         var a = Math.min(1, (p.y - kH * 0.1) / (kH * 0.4)) * (0.55 + 0.45 * Math.sin(t / 170 * p.s + p.f));
-        kx.fillStyle = 'rgba(255,' + (120 + p.b * 32 | 0) + ',40,' + (a * 0.16).toFixed(3) + ')'; kx.beginPath(); kx.arc(p.x, p.y, p.b * 4, 0, 6.3); kx.fill();
-        kx.fillStyle = 'rgba(255,214,140,' + (a * 0.95).toFixed(3) + ')'; kx.beginPath(); kx.arc(p.x, p.y, p.b, 0, 6.3); kx.fill();
+        var cap = p.b * 9; kx.globalAlpha = Math.max(0, a); kx.drawImage(kIsik, p.x - cap / 2, p.y - cap / 2, cap, cap);
       }
     };
     kBoy(); for (var kn = 0; kn < (kW > 800 ? 54 : 30); kn++) K.push(kYeni({}, true));
