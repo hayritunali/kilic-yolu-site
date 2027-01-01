@@ -17,9 +17,16 @@ a{color:var(--altin);text-underline-offset:3px}
 a:focus-visible{outline:2px solid var(--altin);outline-offset:3px;border-radius:4px}
 .sinir{max-width:68rem;margin-inline:auto;padding-inline:20px}
 
-/* üst şerit: ad ve dil seçimi (bütün sayfalarda) */
-.ust{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:68rem;margin:0 auto;padding:14px 20px}
-.ust-ad{font:400 20px/1 "Alfa Slab One",Rockwell,Georgia,serif;color:var(--altin);text-decoration:none;letter-spacing:.02em}
+/* üst şerit: logo, menü ve dil seçimi (bütün sayfalarda); telefonda menü ikinci sıraya iner */
+.ust{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 16px;max-width:68rem;margin:0 auto;padding:10px 20px}
+.ust-ad{display:block}
+.ust-ad img{display:block;width:auto;height:60px}
+.ust-menu{grid-column:1/-1;grid-row:2;display:flex;justify-content:space-between;margin:0;padding:0;list-style:none}
+.ust-menu a{display:flex;align-items:center;min-height:44px;color:#f6eedb;font-weight:600;font-size:17px;text-decoration:none;text-shadow:0 1px 4px #000}
+.ust-menu a[aria-current]{color:var(--altin);box-shadow:0 -3px 0 -1px var(--altin) inset}
+.dil-sec{grid-column:3}
+@media (max-width:759px){.ust-menu{border-top:1px solid rgba(246,207,106,.24)}}
+@media (min-width:760px){.ust-menu{grid-column:2;grid-row:1;justify-content:flex-end;gap:30px;padding-right:14px}.ust-menu a:hover{color:var(--altin)}.ust-ad img{height:68px}}
 .dil-sec{display:flex;padding:3px;border:1px solid rgba(246,207,106,.38);border-radius:10px;background:rgba(14,11,7,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .dil-sec a{min-width:44px;padding:8px 12px;border-radius:7px;color:var(--yazi);font-weight:600;font-size:15.5px;line-height:1;text-align:center;text-decoration:none}
 .dil-sec a[aria-current]{background:linear-gradient(180deg,#f8d77c,#d9a233);color:#221605}
@@ -42,7 +49,7 @@ a:focus-visible{outline:2px solid var(--altin);outline-offset:3px;border-radius:
 /* taban */
 .taban{margin-top:clamp(64px,12vw,112px);border-top:1px solid var(--cizgi);background:#0a0805}
 .taban .sinir{display:grid;gap:18px;padding-block:34px 44px}
-.taban-ad{font:400 24px/1 "Alfa Slab One",Rockwell,Georgia,serif;color:var(--altin);text-decoration:none;letter-spacing:.02em}
+.taban-ad{justify-self:start}.taban-ad img{display:block;width:120px;height:auto}
 .taban ul{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0;padding:0;list-style:none;font-size:16px}
 .taban-sosyal a{font-weight:600;color:var(--yazi)}
 .taban-bag a{color:var(--soluk)}
@@ -89,3 +96,19 @@ a:focus-visible{outline:2px solid var(--altin);outline-offset:3px;border-radius:
 .basin-izgara small{display:block;margin-top:2px;color:var(--soluk);font-size:14.5px}
 .basin-izgara a:focus-visible{outline:2px solid var(--altin);outline-offset:4px;border-radius:12px}
 @media (min-width:700px){.basin-izgara{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* yenilikler sayfası: oyunun bütün duyuruları, güne göre */
+.duyuru-surum{margin:10px 0 0;color:var(--soluk);font-size:16.5px}
+.duyuru-surum b{color:var(--altin);font-weight:600}
+.yenilik h2{margin:38px 0 0;padding-bottom:8px;border-bottom:1px solid var(--cizgi);color:var(--koyu-altin)}
+.yenilik article{padding:16px 0;border-bottom:1px solid var(--cizgi);scroll-margin-top:16px}
+.yenilik article:target{margin-inline:-14px;padding-inline:14px;border-radius:10px;background:#1d160c}
+.yenilik h3{margin:0;font:600 23px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em;color:#fff3d6}
+.yenilik p{margin:6px 0 0!important;color:#d9cfb6}
+.yenilik-eski{margin-top:26px}
+.yenilik-eski>summary{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 20px;border:1px solid rgba(246,207,106,.55);border-radius:10px;cursor:pointer;list-style:none;font-weight:600;font-size:17.5px;color:var(--altin)}
+.yenilik-eski>summary::-webkit-details-marker{display:none}
+.yenilik-eski>summary::after{content:"";width:9px;height:9px;margin-bottom:4px;border-right:2px solid var(--altin);border-bottom:2px solid var(--altin);transform:rotate(45deg)}
+.yenilik-eski[open]>summary::after{margin-bottom:-4px;transform:rotate(-135deg)}
+.yenilik-eski>summary:focus-visible{outline:2px solid var(--altin);outline-offset:3px}
+.yenilik-son{margin-top:34px!important}
