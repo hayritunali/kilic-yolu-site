@@ -245,7 +245,7 @@
       <li>Play, and tell us about the bugs you find and your ideas.</li>
     </ol>
   </div>
-  <form class="destek-form deneme-form" novalidate data-dil="en" data-tamam="We got your application. We&#x27;ll write to you when a place opens." data-gecersiz="Check your Instagram name or email and try again." data-cok="Too many attempts from this connection today. Try again tomorrow." data-ag="Couldn&#x27;t connect. Check your internet and try again." data-gonder="Sending" data-telefonyok="Enter your phone model.">
+  <form class="destek-form deneme-form" novalidate data-dil="en" data-tamam="We got your application. We&#x27;ll write to you when a place opens." data-gecersiz="Check your Instagram name and try again." data-cok="Too many attempts from this connection today. Try again tomorrow." data-ag="Couldn&#x27;t connect. Check your internet and try again." data-gonder="Sending" data-telefonyok="Enter your phone model." data-iletisimyok="Enter your Instagram name. If you don&#x27;t use Instagram, enter your email." data-epostayanlis="Check your email and try again.">
     <fieldset>
       <legend>Your phone</legend>
       <label><input type="radio" name="sistem" value="android" checked> Android</label>
@@ -253,8 +253,10 @@
     </fieldset>
     <label for="deneme-telefon">Phone model</label>
     <input id="deneme-telefon" name="telefon" type="text" maxlength="60" autocomplete="off" placeholder="Example: Galaxy A52" required>
-    <label for="deneme-iletisim">Your Instagram name or email</label>
-    <input id="deneme-iletisim" name="iletisim" type="text" inputmode="email" maxlength="254" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="@username" required>
+    <label for="deneme-instagram">Your Instagram name</label>
+    <input id="deneme-instagram" name="instagram" type="text" maxlength="120" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="@username">
+    <label for="deneme-eposta">Your email (if you don&#x27;t use Instagram)</label>
+    <input id="deneme-eposta" name="eposta" type="email" inputmode="email" maxlength="254" autocapitalize="off" spellcheck="false" autocomplete="email" placeholder="name@gmail.com">
     <div class="onkayit-tuzak" aria-hidden="true"><label>Web <input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
     <button class="dugme" type="submit">Apply</button>
     <p class="onkayit-sonuc" role="status" aria-live="polite" hidden></p>
@@ -264,7 +266,7 @@
 
 <section class="duyuru sinir" aria-labelledby="duyuru-baslik">
   <h2 id="duyuru-baslik">Latest announcements</h2>
-  <p class="duyuru-surum">Current game version: <b data-surum>0.662</b></p>
+  <p class="duyuru-surum">Current game version: <b data-surum>0.664</b></p>
   <ul data-duyuru="en" data-devam="Read this update">
       <li><time>2 January 2027</time><h3>Tower: Hall Master power, fight bar, new titles</h3><p>Every Hall Master you defeat in the Tower (floors 100, 200 … 600) now grants permanent power: +2% attack and health…</p><a href="yenilikler.html#d-2027-01-02kl">Read this update</a></li>
       <li><time>1 January 2027</time><h3>New Tower: six halls, 600 floors, no entry limit</h3><p>The Tower has been rebuilt. The daily entry limit is gone: enter whenever and as often as you like; only your power…</p><a href="yenilikler.html#d-2027-01-01kl">Read this update</a></li>

@@ -245,7 +245,7 @@
       <li>Oyna, gördüğün hataları ve fikirlerini bize yaz.</li>
     </ol>
   </div>
-  <form class="destek-form deneme-form" novalidate data-dil="tr" data-tamam="Başvurun alındı. Yer açılınca sana yazacağız." data-gecersiz="Instagram adını ya da e-postanı kontrol edip yeniden dene." data-cok="Bu bağlantıdan bugün çok fazla deneme yapıldı. Yarın yeniden dene." data-ag="Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene." data-gonder="Gönderiliyor" data-telefonyok="Telefonunun modelini yaz.">
+  <form class="destek-form deneme-form" novalidate data-dil="tr" data-tamam="Başvurun alındı. Yer açılınca sana yazacağız." data-gecersiz="Instagram adını kontrol edip yeniden dene." data-cok="Bu bağlantıdan bugün çok fazla deneme yapıldı. Yarın yeniden dene." data-ag="Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene." data-gonder="Gönderiliyor" data-telefonyok="Telefonunun modelini yaz." data-iletisimyok="Instagram adını yaz. Instagram kullanmıyorsan e-postanı yaz." data-epostayanlis="E-postanı kontrol edip yeniden dene.">
     <fieldset>
       <legend>Telefonun</legend>
       <label><input type="radio" name="sistem" value="android" checked> Android</label>
@@ -253,8 +253,10 @@
     </fieldset>
     <label for="deneme-telefon">Telefon modeli</label>
     <input id="deneme-telefon" name="telefon" type="text" maxlength="60" autocomplete="off" placeholder="Örnek: Redmi Note 12" required>
-    <label for="deneme-iletisim">Instagram adın ya da e-postan</label>
-    <input id="deneme-iletisim" name="iletisim" type="text" inputmode="email" maxlength="254" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="@kullaniciadi" required>
+    <label for="deneme-instagram">Instagram adın</label>
+    <input id="deneme-instagram" name="instagram" type="text" maxlength="120" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="@kullaniciadi">
+    <label for="deneme-eposta">E-postan (Instagram kullanmıyorsan)</label>
+    <input id="deneme-eposta" name="eposta" type="email" inputmode="email" maxlength="254" autocapitalize="off" spellcheck="false" autocomplete="email" placeholder="ornek@gmail.com">
     <div class="onkayit-tuzak" aria-hidden="true"><label>Web <input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
     <button class="dugme" type="submit">Başvur</button>
     <p class="onkayit-sonuc" role="status" aria-live="polite" hidden></p>
@@ -264,7 +266,7 @@
 
 <section class="duyuru sinir" aria-labelledby="duyuru-baslik">
   <h2 id="duyuru-baslik">Son duyurular</h2>
-  <p class="duyuru-surum">Oyunun güncel sürümü: <b data-surum>0.662</b></p>
+  <p class="duyuru-surum">Oyunun güncel sürümü: <b data-surum>0.664</b></p>
   <ul data-duyuru="tr" data-devam="Devamını oku">
       <li><time>2 Ocak 2027</time><h3>Kule: Salon Efendisi gücü, dövüş şeridi, yeni unvanlar</h3><p>Kule&#x27;de geçtiğin her Salon Efendisi (100, 200 … 600. kat) kalıcı güç verir: saldırı ve can +%2, en çok +%12; Arena&#x27;da…</p><a href="yenilikler.html#d-2027-01-02kl">Devamını oku</a></li>
       <li><time>1 Ocak 2027</time><h3>Yeni Kule: altı salon, 600 kat, hak yok</h3><p>Kule baştan kuruldu: altı salon, 600 kat. Günlük hak kalktı; istediğin kadar girersin, yenilmenin bedeli yok…</p><a href="yenilikler.html#d-2027-01-01kl">Devamını oku</a></li>

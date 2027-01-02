@@ -207,10 +207,13 @@
     });
   }
   formKur(document.querySelector('.deneme-form'), 'deneme_basvur', function (f) {
-    var t = f.elements.telefon, i = f.elements.iletisim, tel = t.value.trim(), kim = i.value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[\/?].*$/, '');
+    var t = f.elements.telefon, i = f.elements.instagram, e = f.elements.eposta, tel = t.value.trim(), ep = e.value.trim(), ig = i.value.trim().replace(/^(https?:\/\/)?((www|m)\.)?instagram\.com\//i, '').replace(/[\/?].*$/, '');
     if (tel.length < 2) { t.focus(); return 'telefonyok'; }
-    if (!EPOSTA.test(kim) && !/^@?[a-z0-9._]{3,30}$/i.test(kim)) { i.focus(); return 'gecersiz'; }
-    return { p_iletisim: kim, p_sistem: f.elements.sistem.value, p_telefon: tel };
+    if (EPOSTA.test(ig) && !ep) { ep = ig; ig = ''; }      /* e-postasını Instagram kutusuna yazan */
+    if (!ig && !ep) { i.focus(); return 'iletisimyok'; }
+    if (ig && !/^@?[a-z0-9._]{3,30}$/i.test(ig)) { i.focus(); return 'gecersiz'; }
+    if (ep && (!EPOSTA.test(ep) || ep.length > 254)) { e.focus(); return 'epostayanlis'; }
+    return { p_iletisim: ig || ep, p_eposta: ig && ep ? ep : null, p_sistem: f.elements.sistem.value, p_telefon: tel };
   });
 
   /* ── tanıtım videosu: ekrana girince iner ve döner, çıkınca durur; "hareketi azalt" seçiliyse yalnız düğmeyle oynar ── */
